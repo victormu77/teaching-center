@@ -6,18 +6,18 @@
     <title>עדכוני קורס גאומכניקה - אוניברסיטת בן-גוריון בנגב</title>
     <style>
         :root {
-            --bg-app: #f3f1ed;
-            --header-bg: #1c2536;
-            --bgu-orange: #f37021;
-            --bgu-orange-light: #fff3eb;
+            --bg-app: #edf3f1;
+            --header-bg: #18324a;
+            --bgu-orange: #e6a23c;
+            --bgu-orange-light: #fff7df;
             --header-text: #ffffff;
             --msg-lecturer: #ffffff;
-            --msg-student: #dcf8c6;
-            --accent: #f37021;
-            --accent-hover: #d95d12;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --border-color: #d1d5db;
+            --msg-student: #d8eee8;
+            --accent: #19736d;
+            --accent-hover: #125a56;
+            --text-main: #20313a;
+            --text-muted: #65777e;
+            --border-color: #c6d7d3;
         }
 
         * {
@@ -66,7 +66,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background-color: #ffffff;
+            background-color: #f9fcfb;
             padding: 6px 14px;
             border-radius: 10px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -75,7 +75,7 @@
         .bgu-logo-text {
             display: flex;
             flex-direction: column;
-            color: #1c2536;
+            color: #18324a;
             line-height: 1.15;
         }
 
@@ -88,7 +88,7 @@
         .bgu-logo-text .eng {
             font-size: 10px;
             font-weight: 600;
-            color: #555e6d;
+            color: #557078;
             direction: ltr;
             text-align: right;
         }
@@ -96,7 +96,7 @@
         .divider-v {
             width: 1px;
             height: 34px;
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.24);
         }
 
         .lecturer-details h1 {
@@ -107,7 +107,7 @@
 
         .lecturer-details span {
             font-size: 13px;
-            color: #cbd5e1;
+            color: #d9e5e2;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -116,10 +116,10 @@
         .status-dot {
             width: 9px;
             height: 9px;
-            background-color: #22c55e;
+            background-color: #78d6bb;
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 0 6px #22c55e;
+            box-shadow: 0 0 6px #78d6bb;
         }
 
         .header-left {
@@ -129,26 +129,26 @@
         }
 
         .unread-badge {
-            background-color: #ef4444;
+            background-color: #c85c50;
             color: white;
             font-size: 13.5px;
             font-weight: bold;
             padding: 6px 16px;
             border-radius: 24px;
-            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+            box-shadow: 0 2px 6px rgba(200, 92, 80, 0.35);
             transition: all 0.3s ease;
         }
 
         .unread-badge.all-read {
-            background-color: #16a34a;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+            background-color: #19736d;
+            box-shadow: 0 2px 6px rgba(25, 115, 109, 0.35);
         }
 
         /* אזור ההודעות המרכזי */
         .chat-body-wrapper {
             flex: 1;
             overflow-y: auto;
-            background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+            background-image: radial-gradient(#b8cbc6 1.1px, transparent 1.1px);
             background-size: 24px 24px;
             padding: 24px 16px;
             display: flex;
@@ -185,7 +185,7 @@
             color: var(--text-main);
             align-self: flex-start;
             border-top-right-radius: 2px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #dfe8e5;
         }
 
         .message.student {
@@ -193,7 +193,7 @@
             color: var(--text-main);
             align-self: flex-end;
             border-top-left-radius: 2px;
-            border: 1px solid #bbf7d0;
+            border: 1px solid #abd5c9;
         }
 
         .msg-title {
@@ -221,7 +221,7 @@
             margin-top: 10px;
             border-radius: 6px;
             font-size: 14.5px;
-            color: #1e293b;
+            color: #25383e;
             font-weight: 500;
         }
 
@@ -248,13 +248,13 @@
         }
 
         .confirm-btn:disabled {
-            background-color: #9ca3af;
+            background-color: #94a6a2;
             cursor: default;
         }
 
         /* תפריט תגובות מהירות בתחתית */
         .chat-footer {
-            background-color: #ffffff;
+            background-color: #f9fcfb;
             padding: 14px 24px;
             border-top: 1px solid var(--border-color);
             box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
@@ -284,8 +284,8 @@
         }
 
         .reply-chip {
-            background-color: #f8fafc;
-            border: 1.5px solid #cbd5e1;
+            background-color: #f4f8f7;
+            border: 1.5px solid #adc7c1;
             color: var(--header-bg);
             padding: 8px 16px;
             border-radius: 22px;
@@ -347,12 +347,12 @@
             <div class="bgu-logo-box" title="אוניברסיטת בן-גוריון בנגב">
                 <!-- סמל וקטורי מובנה של אוניברסיטת בן-גוריון בנגב -->
                 <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="2" y="2" width="60" height="60" rx="12" fill="#F37021"/>
+                    <rect x="2" y="2" width="60" height="60" rx="12" fill="#E6A23C"/>
                     <!-- קווי גלים/מדבר ועץ/להבה מסוגננים -->
                     <path d="M16 44C22 39 28 39 32 44C36 39 42 39 48 44" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
                     <path d="M20 35C25 31 29 31 32 35C35 31 39 31 44 35" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
                     <path d="M32 13L38 25H26L32 13Z" fill="#FFFFFF"/>
-                    <circle cx="32" cy="27" r="3" fill="#1C2536"/>
+                    <circle cx="32" cy="27" r="3" fill="#18324A"/>
                 </svg>
                 <div class="bgu-logo-text">
                     <span class="heb">אוניברסיטת בן-גוריון בנגב</span>
