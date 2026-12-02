@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עדכוני קורס גאומכניקה - אוניברסיטת בן-גוריון בנגב</title>
+    <style>
+        :root {
+            --bg-app: #f3f1ed;
+            --header-bg: #1c2536;
+            --bgu-orange: #f37021;
+            --bgu-orange-light: #fff3eb;
+            --header-text: #ffffff;
+            --msg-lecturer: #ffffff;
+            --msg-student: #dcf8c6;
+            --accent: #f37021;
+            --accent-hover: #d95d12;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-app);
+        }
+
+        .chat-widget {
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-app);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* כותרת עליונה במסך מלא */
+        .chat-header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+            border-bottom: 4px solid var(--bgu-orange);
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .bgu-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .bgu-logo-text {
+            display: flex;
+            flex-direction: column;
+            color: #1c2536;
+            line-height: 1.15;
+        }
+
+        .bgu-logo-text .heb {
+            font-weight: 800;
+            font-size: 13.5px;
+            letter-spacing: -0.2px;
+        }
+
+        .bgu-logo-text .eng {
+            font-size: 10px;
+            font-weight: 600;
+            color: #555e6d;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .divider-v {
+            width: 1px;
+            height: 34px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .lecturer-details h1 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .lecturer-details span {
+            font-size: 13px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 6px #22c55e;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .unread-badge {
+            background-color: #ef4444;
+            color: white;
+            font-size: 13.5px;
+            font-weight: bold;
+            padding: 6px 16px;
+            border-radius: 24px;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .unread-badge.all-read {
+            background-color: #16a34a;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+        }
+
+        /* אזור ההודעות המרכזי */
+        .chat-body-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+            background-size: 24px 24px;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chat-body {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 20px;
+        }
+
+        .message {
+            max-width: 78%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 15.5px;
+            line-height: 1.55;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.lecturer {
+            background-color: var(--msg-lecturer);
+            color: var(--text-main);
+            align-self: flex-start;
+            border-top-right-radius: 2px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .message.student {
+            background-color: var(--msg-student);
+            color: var(--text-main);
+            align-self: flex-end;
+            border-top-left-radius: 2px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .msg-title {
+            font-weight: 700;
+            color: var(--header-bg);
+            margin-bottom: 6px;
+            display: block;
+            font-size: 16.5px;
+        }
+
+        .msg-meta {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .task-box {
+            background-color: var(--bgu-orange-light);
+            border-right: 4px solid var(--bgu-orange);
+            padding: 10px 14px;
+            margin-top: 10px;
+            border-radius: 6px;
+            font-size: 14.5px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .confirm-btn {
+            margin-top: 12px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+        }
+
+        .confirm-btn:hover:not(:disabled) {
+            background-color: var(--accent-hover);
+        }
+
+        .confirm-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .confirm-btn:disabled {
+            background-color: #9ca3af;
+            cursor: default;
+        }
+
+        /* תפריט תגובות מהירות בתחתית */
+        .chat-footer {
+            background-color: #ffffff;
+            padding: 14px 24px;
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 820px;
+        }
+
+        .quick-replies-label {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .reply-chip {
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: var(--header-bg);
+            padding: 8px 16px;
+            border-radius: 22px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .reply-chip:hover {
+            background-color: var(--bgu-orange);
+            color: #ffffff;
+            border-color: var(--bgu-orange);
+        }
+
+        .reset-btn {
+            margin-right: auto;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 12.5px;
+            padding: 6px 8px;
+        }
+
+        .reset-btn:hover {
+            color: var(--header-bg);
+        }
+
+        @media (max-width: 640px) {
+            .chat-header {
+                padding: 10px 14px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .divider-v {
+                display: none;
+            }
+            .lecturer-details h1 {
+                font-size: 16px;
+            }
+            .message {
+                max-width: 92%;
+                font-size: 14.5px;
+            }
+            .bgu-logo-text .eng {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-widget">
+    <!-- כותרת עם לוגו אוניברסיטת בן-גוריון בנגב -->
+    <header class="chat-header">
+        <div class="header-right">
+            <div class="bgu-logo-box" title="אוניברסיטת בן-גוריון בנגב">
+                <!-- סמל וקטורי מובנה של אוניברסיטת בן-גוריון בנגב -->
+                <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="2" y="2" width="60" height="60" rx="12" fill="#F37021"/>
+                    <!-- קווי גלים/מדבר ועץ/להבה מסוגננים -->
+                    <path d="M16 44C22 39 28 39 32 44C36 39 42 39 48 44" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M20 35C25 31 29 31 32 35C35 31 39 31 44 35" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M32 13L38 25H26L32 13Z" fill="#FFFFFF"/>
+                    <circle cx="32" cy="27" r="3" fill="#1C2536"/>
+                </svg>
+                <div class="bgu-logo-text">
+                    <span class="heb">אוניברסיטת בן-גוריון בנגב</span>
+                    <span class="eng">Ben-Gurion University of the Negev</span>
+                </div>
+            </div>
+
+            <div class="divider-v"></div>
+
+            <div class="lecturer-details">
+                <h1>הודעות הקורס - גאומכניקה</h1>
+                <span><i class="status-dot"></i> מחובר לעדכוני מודל (Moodle)</span>
+            </div>
+        </div>
+
+        <div class="header-left">
+            <div id="unreadBadge" class="unread-badge">2 לא נקראו</div>
+        </div>
+    </header>
+
+    <!-- גוף השיחה במסך מלא -->
+    <main class="chat-body-wrapper" id="chatWrapper">
+        <div class="chat-body" id="chatBody">
+            <!-- ההודעות נטענות דינמית דרך ה-JS -->
+        </div>
+    </main>
+
+    <!-- כפתורי תגובה מהירה -->
+    <footer class="chat-footer">
+        <div class="footer-inner">
+            <span class="quick-replies-label">שאלות נפוצות ופעולות מהירות (לחץ לקבלת תשובה מיידית):</span>
+            <div class="quick-replies">
+                <button class="reply-chip" onclick="sendQuickReply('מה המטלה הקרובה?')">📅 מה המטלה הקרובה?</button>
+                <button class="reply-chip" onclick="sendQuickReply('דגשים לדוח מעבדה')">🔬 דגשים לדוח מעבדה</button>
+                <button class="reply-chip" onclick="sendQuickReply('שעות קבלה ופורום')">💬 שעות קבלה ופורום</button>
+                <button class="reset-btn" onclick="resetProgress()">איפוס סטטוס קריאה</button>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // =========================================================================
+    // אזור עריכה למרצה: כאן ניתן לעדכן את ההודעות והמטלות השבועיות בקלות
+    // =========================================================================
+    const courseUpdates = [
+        {
+            id: "week_1_lab",
+            title: "📌 תזכורת: מעבדה במיון קרקעות",
+            text: "שלום לכולם, שימו לב שהועלו נתוני הניסוי (אנליזת ניפוי וגבולות אטרברג) ללשונית המעבדות במודל.",
+            task: "מטלה להגשה: דוח מעבדה מס' 1 | תאריך יעד: יום חמישי הקרוב בשעה 23:55.",
+            time: "09:30"
+        },
+        {
+            id: "week_2_hw",
+            title: "⚠️ עדכון חשוב: תרגיל בית בקונסולידציה",
+            text: "פורסם תרגיל בית מס' 3 בנושא התיישבות שכבות חרסית. הקפידו להשתמש במדדי הדחיסה (Cc) כפי שהוסבר בהרצאה.",
+            task: "מטלה להגשה: תרגיל בית 3 (קובץ PDF בתיבת ההגשה) | תאריך יעד: יום שני הבא.",
+            time: "11:15"
+        }
+    ];
+
+    const autoResponses = {
+        "מה המטלה הקרובה?": "המטלה הקרובה ביותר היא <b>דוח מעבדה במיון קרקעות</b> (הגשה עד יום חמישי ב-23:55), ומיד אחריה תרגיל בית בנושא קונסולידציה.",
+        "דגשים לדוח מעבדה": "בדוח המעבדה חובה לצרף גרף התפלגות גודל גרגרים בקנה מידה לוגריתמי ולחשב את מקדמי האחידות (Cu) והעקמומיות (Cc).",
+        "שעות קבלה ופורום": "שעות הקבלה מתקיימות בימי שלישי בין 12:00 ל-14:00. לשאלות דחופות או התאמות מילואים, ניתן לפנות בפורום הקורס או במייל."
+    };
+    // =========================================================================
+
+    const STORAGE_KEY = "geomech_bgu_read_msgs";
+    let readIds = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    const chatWrapper = document.getElementById("chatWrapper");
+    const chatBody = document.getElementById("chatBody");
+    const unreadBadge = document.getElementById("unreadBadge");
+
+    function updateBadge() {
+        const unreadCount = courseUpdates.filter(msg => !readIds.includes(msg.id)).length;
+        if (unreadCount > 0) {
+            unreadBadge.textContent = `${unreadCount} לא נקראו`;
+            unreadBadge.classList.remove("all-read");
+        } else {
+            unreadBadge.textContent = "הכל מעודכן ✓";
+            unreadBadge.classList.add("all-read");
+        }
+    }
+
+    function renderInitialMessages() {
+        chatBody.innerHTML = "";
+
+        const welcomeDiv = document.createElement("div");
+        welcomeDiv.className = "message lecturer";
+        welcomeDiv.innerHTML = `
+            <span class="msg-title">ברוכים הבאים לערוץ העדכונים - אוניברסיטת בן-גוריון בנגב 👋</span>
+            כאן מרוכזות ההודעות הדחופות והמטלות השבועיות בקורס גאומכניקה. אנא אשרו קריאה בכל הודעה כדי לוודא שלא פספסתם הגשה.
+            <div class="msg-meta">08:00</div>
+        `;
+        chatBody.appendChild(welcomeDiv);
+
+        courseUpdates.forEach(item => {
+            const isRead = readIds.includes(item.id);
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "message lecturer";
+            msgDiv.innerHTML = `
+                <span class="msg-title">${item.title}</span>
+                <div>${item.text}</div>
+                <div class="task-box">${item.task}</div>
+                <button class="confirm-btn" id="btn-${item.id}" onclick="confirmRead('${item.id}')" ${isRead ? "disabled" : ""}>
+                    ${isRead ? "✓ אושר ונקרא" : "אישור קריאה ועדכון יומן"}
+                </button>
+                <div class="msg-meta">${item.time} ${isRead ? "✓✓" : ""}</div>
+            `;
+            chatBody.appendChild(msgDiv);
+        });
+
+        updateBadge();
+        scrollToBottom();
+    }
+
+    function confirmRead(id) {
+        if (!readIds.includes(id)) {
+            readIds.push(id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(readIds));
+
+            const btn = document.getElementById(`btn-${id}`);
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "✓ אושר ונקרא";
+            }
+
+            const item = courseUpdates.find(u => u.id === id);
+            appendMessage("student", `אישרתי קריאה: ${item.title}`);
+            updateBadge();
+        }
+    }
+
+    function sendQuickReply(question) {
+        appendMessage("student", question);
+
+        setTimeout(() => {
+            const answer = autoResponses[question] || "אנא בדקו את הסילבוס בעמוד הראשי של המודל.";
+            appendMessage("lecturer", answer);
+        }, 350);
+    }
+
+    function appendMessage(sender, htmlContent) {
+        const now = new Date();
+        const timeStr = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `message ${sender}`;
+        msgDiv.innerHTML = `
+            <div>${htmlContent}</div>
+            <div class="msg-meta">${timeStr} ${sender === 'student' ? '✓✓' : ''}</div>
+        `;
+        chatBody.appendChild(msgDiv);
+        scrollToBottom();
+    }
+
+    function scrollToBottom() {
+        chatWrapper.scrollTop = chatWrapper.scrollHeight;
+    }
+
+    function resetProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        readIds = [];
+        renderInitialMessages();
+    }
+
+    renderInitialMessages();
+</script>
+
+</body>
+</html>
